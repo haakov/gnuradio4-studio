@@ -18,7 +18,7 @@ import {
 } from './catalog-tree';
 import { useBlockCatalogQuery } from './hooks/use-block-catalog-query';
 import { config } from '../../lib/config';
-import { CATALOG_BLOCK_DRAG_MIME } from '../graph-editor/model/catalog-drag';
+import { CATALOG_BLOCK_DRAG_MIME, catalogDrag } from '../graph-editor/model/catalog-drag';
 import { SidePanelToggleButton } from '../../components/side-panel-toggle-button';
 import { getPortTypeColor } from '../ports/model/typeColors';
 
@@ -36,6 +36,10 @@ function BlockVariantButton({ block }: { block: BlockCatalogItem }) {
           JSON.stringify(toEditorCatalogBlock(block)),
         );
         event.dataTransfer.effectAllowed = 'copy';
+        catalogDrag.blockTypeId = block.blockTypeId;
+      }}
+      onDragEnd={() => {
+        catalogDrag.blockTypeId = null;
       }}
       onClick={() => addNodeFromCatalogItem(toEditorCatalogBlock(block))}
       title={block.blockTypeId}
