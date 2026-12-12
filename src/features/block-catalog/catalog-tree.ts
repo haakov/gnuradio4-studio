@@ -165,6 +165,22 @@ export function collectCategoryPaths(
   return result;
 }
 
+/** Paths of categories that contain exactly one block (including nested) */
+export function collectSingleBlockCategoryPaths(
+  node: CategoryTreeNode,
+  path: string[] = [],
+  result: string[] = [],
+): string[] {
+  for (const [name, child] of node.children.entries()) {
+    const childPath = [...path, name];
+    if (countCategoryNode(child) === 1) {
+      result.push(childPath.join('/'));
+    }
+    collectSingleBlockCategoryPaths(child, childPath, result);
+  }
+  return result;
+}
+
 export function buildCategoryTree(blocks: BlockCatalogItem[]): CategoryTreeNode {
   const root = createCategoryTreeNode();
 
